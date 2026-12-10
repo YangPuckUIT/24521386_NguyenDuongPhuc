@@ -112,19 +112,32 @@ Limitations:
 
 ## Task 07 - Draft Community Appeal Tool
 
-- [ ] Implement draftCommunityAppeal.
-- [ ] Configure readOnlyHint: false.
-- [ ] Validate appeal payload using Zod.
-- [ ] Call client.requestUserInteraction().
-- [ ] Handle approved consent.
-- [ ] Handle rejected consent.
-- [ ] Stage appeal payload only after approval.
+- [x] Implement draftCommunityAppeal.
+- [x] Configure readOnlyHint: false.
+- [x] Validate input using strict Zod schemas.
+- [x] Cross-check submitted telemetry with backend evidence.
+- [x] Implement appeal draft state management.
+- [x] Require client.requestUserInteraction.
+- [x] Handle approved and rejected consent.
+- [x] Prevent mutation when consent is unavailable.
+- [x] Prevent consent bypass.
+- [x] Exclude untrusted summaries from generated drafts.
+- [x] Clearly disclose unverified evidence.
+- [x] Implement 12 automated tests.
 
 Acceptance criteria:
 
-- Every mutation requires explicit human consent.
-- Rejected or unavailable consent causes no mutation.
-- Invalid payloads are rejected before execution.
+- Approved consent stages an appeal draft.
+- Rejected consent does not modify application state.
+- Missing consent prevents all state mutations.
+- Forged telemetry is rejected.
+- All 12 automated tests pass.
+
+Limitations:
+
+- Appeal drafts are stored in memory only.
+- No appeal is automatically published or submitted.
+- Native WebMCP integration is verified in Task 08.
 
 ## Task 08 - WebMCP Registry and Lifecycle
 
