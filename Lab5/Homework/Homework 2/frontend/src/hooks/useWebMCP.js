@@ -6,32 +6,40 @@ import {
 } from "../agent/webmcpRegistry.js";
 
 export function useWebMCP() {
-  const [status, setStatus] = useState({
+  const [status, setStatus] = useState(() => ({
     supported: isWebMCPSupported(),
     registered: [],
     error: "",
-  });
+  }));
 
   useEffect(() => {
     let registry;
+    let cancelled = false;
 
-    try {
-      registry = registerWebMCPTools();
+    queueMicrotask(() => {
+      if (cancelled) return;
 
-      setStatus({
-        supported: registry.supported,
-        registered: registry.registered,
-        error: "",
-      });
-    } catch (error) {
-      setStatus({
-        supported: isWebMCPSupported(),
-        registered: [],
-        error: error.message,
-      });
-    }
+      try {
+        registry = registerWebMCPTools();
 
-    return () => registry?.cleanup();
+        setStatus({
+          supported: registry.supported,
+          registered: registry.registered,
+          error: "",
+        });
+      } catch (error) {
+        setStatus({
+          supported: isWebMCPSupported(),
+          registered: [],
+          error: error.message,
+        });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+      registry?.cleanup();
+    };
   }, []);
 
   return status;
