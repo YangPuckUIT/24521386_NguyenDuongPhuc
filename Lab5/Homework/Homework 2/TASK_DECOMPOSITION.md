@@ -52,12 +52,12 @@ Limitation:
 
 ## Task 04 - Input Validation
 
-- [ ] Define strict JSON input schemas.
-- [ ] Implement Zod validation.
-- [ ] Validate reelId.
-- [ ] Validate verifiedData.
-- [ ] Reject unexpected properties.
-- [ ] Reject invalid input before execution.
+- [x] Define strict JSON input schemas.
+- [x] Implement Zod validation.
+- [x] Validate reelId.
+- [x] Validate verifiedData.
+- [x] Reject unexpected properties.
+- [x] Reject invalid input before execution.
 
 Acceptance criteria:
 
