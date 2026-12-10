@@ -31,6 +31,12 @@ export function errorHandler(err, req, res, next) {
 
   const status = err.status || err.statusCode;
 
+  if (err.status === 409 || err.statusCode === 409) {
+    return res.status(409).json({
+      error: err.message,
+    });
+  }
+
   if (Number.isInteger(status) && status >= 400 && status < 500) {
     return res.status(status).json({
       error: "Invalid request",
