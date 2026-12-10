@@ -1,0 +1,7 @@
+# UIT-S3T Lab 5 Homework 2
+# Strict crawler policy
+
+User-agent: *
+Allow: /llms.txt$
+Allow: /robots.txt$
+Disallow: /

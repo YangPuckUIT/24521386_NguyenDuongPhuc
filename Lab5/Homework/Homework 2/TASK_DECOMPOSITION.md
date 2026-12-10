@@ -226,19 +226,32 @@ Limitations:
 
 ## Task 11 - Agent Discovery and Crawler Policies
 
-- [ ] Create public/llms.txt.
-- [ ] Document available WebMCP tools.
-- [ ] Document API endpoints and schemas.
-- [ ] Document rate limits.
-- [ ] Document consent and security policies.
-- [ ] Create public/robots.txt.
-- [ ] Configure crawler permissions.
+- [x] Create public/llms.txt.
+- [x] Document project purpose and architecture.
+- [x] Document available REST API endpoints.
+- [x] Document all three WebMCP tools.
+- [x] Document tool input contracts.
+- [x] Document autonomous read permissions and rate limits.
+- [x] Document human consent requirements.
+- [x] Document prompt injection boundaries.
+- [x] Create strict robots.txt crawler policy.
+- [x] Verify root-level discovery URLs.
+- [x] Verify production build includes both files.
 
 Acceptance criteria:
 
-- llms.txt is accessible from the application root.
-- robots.txt defines explicit crawler permissions.
-- Agent discovery documentation matches implementation.
+- /llms.txt returns HTTP 200.
+- /robots.txt returns HTTP 200.
+- All three WebMCP tools are documented.
+- Mutation restrictions are explicitly defined.
+- Crawlers are denied by default.
+- Both files are included in the production build.
+
+Limitations:
+
+- robots.txt is advisory, not an access-control mechanism.
+- llms.txt provides discovery metadata, not runtime enforcement.
+- Public hosting has not yet been verified.
 
 ## Task 12 - Testing and Verification
 
