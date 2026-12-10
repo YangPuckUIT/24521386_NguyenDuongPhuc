@@ -17,12 +17,12 @@ Acceptance criteria:
 
 ## Task 02 - Project Initialization
 
-- [ ] Initialize React and Vite.
-- [ ] Install Zod and lucide-react.
-- [ ] Create project directory structure.
-- [ ] Configure environment variables.
-- [ ] Configure .gitignore.
-- [ ] Verify production build.
+- [x] Initialize React and Vite.
+- [x] Install Zod and lucide-react.
+- [x] Create project directory structure.
+- [x] Configure environment variables.
+- [x] Configure .gitignore.
+- [x] Verify production build.
 
 Acceptance criteria:
 
