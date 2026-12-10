@@ -85,17 +85,30 @@ Acceptance criteria:
 
 ## Task 06 - Compare Ban Timeline Tool
 
-- [ ] Implement compareBanTimeline.
-- [ ] Configure readOnlyHint: true.
-- [ ] Compare ban timestamps with handcam timestamps.
-- [ ] Return structured comparison results.
-- [ ] Implement 100 requests/minute rate limiting.
+- [x] Implement compareBanTimeline.
+- [x] Configure readOnlyHint: true.
+- [x] Implement timestamp comparison logic.
+- [x] Return structured timeline results.
+- [x] Implement sliding-window rate limiter.
+- [x] Limit tool execution to 100 requests per minute.
+- [x] Reject invalid inputs before execution.
+- [x] Handle missing and unverified evidence.
+- [x] Implement 10 automated tests.
 
 Acceptance criteria:
 
-- Timeline comparison returns valid results.
-- Unverified data is clearly identified.
-- Excessive requests are rejected.
+- Timeline results are returned in structured format.
+- Missing evidence is explicitly reported.
+- Request 101 within 60 seconds is rejected.
+- Rate limit resets after the time window.
+- All 10 automated tests pass.
+
+Limitations:
+
+- Official ban logs and verified handcam timestamps
+  are unavailable in the Homework 1 dataset.
+- Actual timestamp comparison requires verified records.
+- Rate limiting is enforced at the client tool level.
 
 ## Task 07 - Draft Community Appeal Tool
 
