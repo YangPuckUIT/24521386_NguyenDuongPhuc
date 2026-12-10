@@ -152,12 +152,12 @@ Acceptance criteria:
 
 ## Task 11 - Testing and Verification
 
-- [ ] Test health endpoint.
-- [ ] Test evidence reels endpoints.
-- [ ] Test successful endorsements.
-- [ ] Test duplicate endorsements.
-- [ ] Test concurrent requests.
-- [ ] Verify autoplay and observer cleanup.
+- [x] Test health endpoint.
+- [x] Test evidence reels endpoints.
+- [x] Test successful endorsements.
+- [x] Test duplicate endorsements.
+- [x] Test concurrent requests.
+- [x] Verify autoplay and observer cleanup.
 
 Acceptance criteria:
 
