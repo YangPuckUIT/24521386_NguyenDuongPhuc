@@ -255,18 +255,18 @@ Limitations:
 
 ## Task 12 - Testing and Verification
 
-- [ ] Test read-only telemetry tool.
-- [ ] Test timeline comparison tool.
-- [ ] Test invalid input rejection.
-- [ ] Test consent approval.
-- [ ] Test consent rejection.
-- [ ] Test missing consent capability.
-- [ ] Test rate limiting.
-- [ ] Test prompt-injection boundaries.
-- [ ] Test tool registration and cleanup.
-- [ ] Test unsupported browser fallback.
-- [ ] Verify production build.
-- [ ] Verify Lighthouse accessibility.
+- [x] Test read-only telemetry tool.
+- [x] Test timeline comparison tool.
+- [x] Test invalid input rejection.
+- [x] Test consent approval.
+- [x] Test consent rejection.
+- [x] Test missing consent capability.
+- [x] Test rate limiting.
+- [x] Test prompt-injection boundaries.
+- [x] Test tool registration and cleanup.
+- [x] Test unsupported browser fallback.
+- [x] Verify production build.
+- [x] Verify Lighthouse accessibility.
 
 Acceptance criteria:
 
@@ -277,15 +277,15 @@ Acceptance criteria:
 
 ## Task 13 - Documentation and Final Deliverables
 
-- [ ] Create README.md.
-- [ ] Create project-rules.md.
-- [ ] Create AI_FAILURE_AUDIT.md.
-- [ ] Create two-column code contract specification.
-- [ ] Document installation and execution.
-- [ ] Document verification results.
-- [ ] Prepare demonstration evidence.
-- [ ] Verify Git commit history.
-- [ ] Verify no committed secrets.
+- [x] Create README.md.
+- [x] Create project-rules.md.
+- [x] Create AI_FAILURE_AUDIT.md.
+- [x] Create two-column code contract specification.
+- [x] Document installation and execution.
+- [x] Document verification results.
+- [x] Prepare demonstration evidence.
+- [x] Verify Git commit history.
+- [x] Verify no committed secrets.
 
 Acceptance criteria:
 
