@@ -192,20 +192,37 @@ Limitations:
 - Appeal drafts are stored in memory.
 - Lighthouse accessibility verification is pending.
 
-## Task 10 - Agent Security
+## Task 10 - Agent Security and Prompt Injection Defense
 
-- [ ] Implement input sanitization.
-- [ ] Treat external chat content as untrusted data.
-- [ ] Enforce prompt-injection boundaries.
-- [ ] Prevent unauthorized state mutations.
-- [ ] Prevent consent bypass.
-- [ ] Handle malicious and malformed payloads.
+- [x] Implement chat input sanitization.
+- [x] Enforce maximum chat input length.
+- [x] Implement strict command allowlist.
+- [x] Reject unsupported and chained commands.
+- [x] Prevent chat-based prompt injection execution.
+- [x] Apply rate limiting to both read-only tools.
+- [x] Reject forged consent fields.
+- [x] Reject fabricated telemetry.
+- [x] Verify fail-closed consent handling.
+- [x] Implement 19 automated security tests.
+- [x] Verify malicious chat input manually.
 
 Acceptance criteria:
 
-- Untrusted content cannot override tool policies.
-- No silent state mutations are permitted.
-- Invalid or malicious inputs are handled safely.
+- Untrusted chat content cannot trigger arbitrary tools.
+- Invalid tool arguments are rejected before execution.
+- Read-only tools enforce client-side rate limits.
+- Appeal staging requires explicit human approval.
+- Fabricated telemetry cannot create an appeal draft.
+- Malicious commands do not modify application state.
+
+Limitations:
+
+- Rate limiting is client-side and per tool instance.
+- Chat copilot uses deterministic command routing.
+- Native AI agent prompt-injection resistance depends
+  on the external agent implementation.
+- Appeal drafts are stored in memory.
+- No external LLM or automatic appeal publishing is used.
 
 ## Task 11 - Agent Discovery and Crawler Policies
 

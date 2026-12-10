@@ -1,9 +1,11 @@
 import { toolInputSchemas, validateToolInput } from "../toolSchemas.js";
 
 import { fetchTelemetry } from "../../services/telemetryService.js";
+import { createRateLimiter } from "../rateLimiter.js";
 
 export function createQueryEvidenceTelemetryTool(
   telemetryProvider = fetchTelemetry,
+  rateLimiter = createRateLimiter(),
 ) {
   return {
     name: "queryEvidenceTelemetry",
@@ -21,6 +23,8 @@ export function createQueryEvidenceTelemetryTool(
 
     execute: async (input) => {
       const { reelId } = validateToolInput("queryEvidenceTelemetry", input);
+
+      rateLimiter.consume();
 
       const telemetry = await telemetryProvider(reelId);
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MessageSquare } from "lucide-react";
+import { parseChatCommand } from "../agent/security.js";
 
 export default function ChatCopilot({
   onQuery,
@@ -13,27 +14,37 @@ export default function ChatCopilot({
   function handleSubmit(event) {
     event.preventDefault();
 
-    const command = message.trim().toLowerCase();
+    if (disabled || !message.trim()) return;
 
-    if (!command) return;
+    try {
+      const result = parseChatCommand(message);
 
-    setMessage("");
+      setMessage("");
 
-    switch (command) {
-      case "/telemetry":
-        onQuery();
-        break;
+      if (!result.allowed) {
+        onQuery("unsupported", result.text);
+        return;
+      }
 
-      case "/timeline":
-        onCompare();
-        break;
+      switch (result.toolName) {
+        case "queryEvidenceTelemetry":
+          onQuery();
+          break;
 
-      case "/appeal":
-        onDraft();
-        break;
+        case "compareBanTimeline":
+          onCompare();
+          break;
 
-      default:
-        onQuery("unsupported", message);
+        case "draftCommunityAppeal":
+          onDraft();
+          break;
+
+        default:
+          onQuery("unsupported", result.text);
+      }
+    } catch (error) {
+      setMessage("");
+      onQuery("unsupported", error.message);
     }
   }
 
