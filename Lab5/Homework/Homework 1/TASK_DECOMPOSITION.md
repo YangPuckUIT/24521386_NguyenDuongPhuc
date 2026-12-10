@@ -109,12 +109,12 @@ Acceptance criteria:
 
 ## Task 08 - Telemetry HUD
 
-- [ ] Display FPS.
-- [ ] Display verticalRecoilDeg.
-- [ ] Display syncOffsetMs.
-- [ ] Implement telemetry status indicators.
-- [ ] Implement CSS marquee.
-- [ ] Support prefers-reduced-motion.
+- [x] Display FPS.
+- [x] Display verticalRecoilDeg.
+- [x] Display syncOffsetMs.
+- [x] Implement telemetry status indicators.
+- [x] Implement CSS marquee.
+- [x] Support prefers-reduced-motion.
 
 Acceptance criteria:
 

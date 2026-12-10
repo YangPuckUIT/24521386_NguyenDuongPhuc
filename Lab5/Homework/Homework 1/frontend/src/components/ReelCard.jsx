@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-
+import RecoilTelemetryHud from "./RecoilTelemetryHud";
+import TelemetryTicker from "./TelemetryTicker";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 
 export default function ReelCard({ reel, index }) {
@@ -83,6 +84,11 @@ export default function ReelCard({ reel, index }) {
         </span>
       </div>
 
+      <RecoilTelemetryHud
+        telemetry={reel.telemetry}
+        verificationStatus={reel.verificationStatus}
+      />
+
       {videoError && (
         <p className="video-error" role="status">
           Video unavailable.
@@ -94,6 +100,7 @@ export default function ReelCard({ reel, index }) {
         className="playback-control"
         onClick={togglePlayback}
         aria-label={playing ? "Pause video" : "Play video"}
+        aria-pressed={playing}
         disabled={videoError}
       >
         {playing ? <Pause size={26} /> : <Play size={26} />}
@@ -126,6 +133,7 @@ export default function ReelCard({ reel, index }) {
           </div>
         </div>
       </div>
+      <TelemetryTicker reel={reel} />
     </article>
   );
 }

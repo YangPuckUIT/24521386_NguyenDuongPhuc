@@ -338,3 +338,15 @@
     transition: none !important;
   }
 }
+
+.reel-card > .telemetry-ticker {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+}
+
+.reel-bottom {
+  bottom: 44px;
+}
