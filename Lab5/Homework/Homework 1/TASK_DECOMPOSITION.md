@@ -29,11 +29,11 @@ Acceptance criteria:
 
 ## Task 02 - Backend Configuration
 
-- [ ] Configure Express 5 application.
-- [ ] Configure MongoDB connection.
-- [ ] Add environment variable validation.
-- [ ] Implement health check endpoint.
-- [ ] Add centralized error handling.
+- [x] Configure Express 5 application.
+- [x] Configure MongoDB connection.
+- [x] Add environment variable validation.
+- [x] Implement health check endpoint.
+- [x] Add centralized error handling.
 
 Acceptance criteria:
 
