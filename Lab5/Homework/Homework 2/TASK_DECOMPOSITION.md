@@ -160,22 +160,37 @@ Acceptance criteria:
 - Unsupported browsers retain the human interface.
 - All 10 registry tests pass.
 
-## Task 09 - Human Interface
+## Task 09 - Human Interface and Chat Copilot
 
-- [ ] Implement evidence dashboard.
-- [ ] Implement telemetry inspection interface.
-- [ ] Implement ban timeline comparison interface.
-- [ ] Implement community appeal copilot.
-- [ ] Display staged appeal drafts.
-- [ ] Implement responsive layout.
-- [ ] Implement accessible controls.
-- [ ] Display WebMCP availability status.
+- [x] Implement Evidence Library.
+- [x] Implement derived player filtering.
+- [x] Implement telemetry dashboard.
+- [x] Implement ban timeline panel.
+- [x] Implement WebMCP registration status.
+- [x] Implement command-based chat copilot.
+- [x] Connect all three tools to the human interface.
+- [x] Implement human consent workflow.
+- [x] Display approved appeal drafts.
+- [x] Implement responsive dashboard layout.
+- [x] Implement semantic accessibility controls.
+- [x] Verify manual dashboard interactions.
 
 Acceptance criteria:
 
-- Human users can access all core features.
-- Browser agents can access registered WebMCP tools.
-- Interactive controls satisfy WCAG 2.2 AA requirements.
+- Human users can execute all three tools.
+- Browser AI agents can access registered WebMCP tools.
+- Rejected consent does not create an appeal draft.
+- Approved consent creates a staged draft.
+- Unsupported browsers retain human functionality.
+- Unverified evidence is clearly identified.
+
+Limitations:
+
+- Local chat copilot uses deterministic commands.
+- Native browser agents use the WebMCP interface.
+- Official ban records remain unavailable.
+- Appeal drafts are stored in memory.
+- Lighthouse accessibility verification is pending.
 
 ## Task 10 - Agent Security
 
