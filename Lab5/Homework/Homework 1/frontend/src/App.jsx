@@ -1,36 +1,18 @@
-import { useReelState, useReelDispatch } from "./hooks/useReels";
+import Header from "./components/Header";
+import ReelFeed from "./components/ReelFeed";
 
-function App() {
-  const { playerFilter } = useReelState();
-  const dispatch = useReelDispatch();
+import "./App.css";
 
+export default function App() {
   return (
-    <main>
-      <h1>Telemetry Reels</h1>
+    <div className="app-shell">
+      <Header />
+      <ReelFeed />
 
-      <p>Selected player: {playerFilter}</p>
-
-      {["all", "Himass", "TanVuu"].map((player) => (
-        <button
-          key={player}
-          type="button"
-          aria-pressed={playerFilter === player}
-          onClick={() =>
-            dispatch({
-              type: "SET_PLAYER_FILTER",
-              payload: player,
-            })
-          }
-        >
-          {player}
-        </button>
-      ))}
-
-      <button type="button" onClick={() => dispatch({ type: "RESET_FILTERS" })}>
-        Reset
-      </button>
-    </main>
+      <footer className="site-footer">
+        <span>Telemetry Evidence Archive</span>
+        <span>Scroll to explore ↓</span>
+      </footer>
+    </div>
   );
 }
-
-export default App;

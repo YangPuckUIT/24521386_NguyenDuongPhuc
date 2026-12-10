@@ -95,11 +95,11 @@ Acceptance criteria:
 
 ## Task 07 - Vertical Reels Feed
 
-- [ ] Implement ReelsFeed component.
-- [ ] Implement ReelCard component.
-- [ ] Configure 100dvh and CSS scroll-snap.
-- [ ] Implement IntersectionObserver autoplay.
-- [ ] Implement observer cleanup.
+- [x] Implement ReelsFeed component.
+- [x] Implement ReelCard component.
+- [x] Configure 100dvh and CSS scroll-snap.
+- [x] Implement IntersectionObserver autoplay.
+- [x] Implement observer cleanup.
 
 Acceptance criteria:
 
