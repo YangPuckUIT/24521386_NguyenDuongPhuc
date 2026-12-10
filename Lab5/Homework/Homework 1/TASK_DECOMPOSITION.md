@@ -43,11 +43,11 @@ Acceptance criteria:
 
 ## Task 03 - Database Models
 
-- [ ] Create EvidenceReel model.
-- [ ] Define telemetry fields.
-- [ ] Create AppealSignature model.
-- [ ] Add compound unique index for reelId and voterHash.
-- [ ] Create demonstration seed data.
+- [x] Create EvidenceReel model.
+- [x] Define telemetry fields.
+- [x] Create AppealSignature model.
+- [x] Add compound unique index for reelId and voterHash.
+- [x] Create demonstration seed data.
 
 Acceptance criteria:
 
