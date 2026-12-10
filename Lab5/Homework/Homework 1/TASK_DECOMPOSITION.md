@@ -56,10 +56,10 @@ Acceptance criteria:
 
 ## Task 04 - Evidence Reels API
 
-- [ ] Implement GET /api/v2/reels.
-- [ ] Implement GET /api/v2/reels/:id.
-- [ ] Implement GET /api/v2/reels/:id/telemetry.
-- [ ] Handle invalid IDs and missing records.
+- [x] Implement GET /api/v2/reels.
+- [x] Implement GET /api/v2/reels/:id.
+- [x] Implement GET /api/v2/reels/:id/telemetry.
+- [x] Handle invalid IDs and missing records.
 
 Acceptance criteria:
 

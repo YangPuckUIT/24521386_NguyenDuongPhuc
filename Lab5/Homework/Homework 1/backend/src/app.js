@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import reelRoutes from "./routes/reelRoutes.js";
 
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/healthRoutes.js";
@@ -32,6 +33,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/health", healthRoutes);
+app.use("/api/v2/reels", reelRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
