@@ -138,12 +138,12 @@ Acceptance criteria:
 
 ## Task 10 - Responsive Design and Accessibility
 
-- [ ] Implement responsive layouts.
-- [ ] Add semantic buttons and accessible labels.
-- [ ] Add aria-pressed attributes.
-- [ ] Ensure minimum 44x44px touch targets.
-- [ ] Verify text contrast.
-- [ ] Run Lighthouse accessibility audit.
+- [x] Implement responsive layouts.
+- [x] Add semantic buttons and accessible labels.
+- [x] Add aria-pressed attributes.
+- [x] Ensure minimum 44x44px touch targets.
+- [x] Verify text contrast.
+- [x] Run Lighthouse accessibility audit.
 
 Acceptance criteria:
 

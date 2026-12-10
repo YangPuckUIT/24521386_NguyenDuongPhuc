@@ -22,9 +22,15 @@ export default function ReelCard({ reel, index }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
-          video.play().catch(() => {
-            setPlaying(false);
-          });
+          const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+
+          if (!reducedMotion) {
+            video.play().catch(() => {
+              setPlaying(false);
+            });
+          }
         } else {
           video.pause();
         }
@@ -101,7 +107,7 @@ export default function ReelCard({ reel, index }) {
         type="button"
         className="playback-control"
         onClick={togglePlayback}
-        aria-label={playing ? "Pause video" : "Play video"}
+        aria-label="Video playback"
         aria-pressed={playing}
         disabled={videoError}
       >
@@ -123,7 +129,8 @@ export default function ReelCard({ reel, index }) {
           <button
             type="button"
             className="media-button"
-            aria-label={muted ? "Unmute video" : "Mute video"}
+            aria-label="Mute video"
+            aria-pressed={muted}
             onClick={() => setMuted((value) => !value)}
           >
             {muted ? <VolumeX size={22} /> : <Volume2 size={22} />}

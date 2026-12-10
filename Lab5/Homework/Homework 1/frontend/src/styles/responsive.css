@@ -1,0 +1,195 @@
+/* Accessible controls */
+
+button,
+select {
+  min-height: 44px;
+}
+
+button {
+  min-width: 44px;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.reel-feed:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -3px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .app-shell {
+    border-inline: 0;
+  }
+
+  .reel-bottom {
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .telemetry-hud {
+    width: 240px;
+    right: 20px;
+  }
+
+  .player-navigation {
+    gap: 16px;
+    padding-inline: 16px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .header-main {
+    min-height: 56px;
+    padding: 10px 16px;
+  }
+
+  .brand-mark {
+    height: 28px;
+  }
+
+  .player-navigation {
+    gap: 12px;
+    overflow-x: auto;
+  }
+
+  .player-navigation button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .reel-index {
+    top: 12px;
+    left: 12px;
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  .telemetry-hud {
+    top: 48px;
+    right: 12px;
+    width: 196px;
+    padding: 10px;
+  }
+
+  .hud-frame-rate {
+    padding-block: 8px;
+  }
+
+  .hud-fps {
+    font-size: 28px;
+  }
+
+  .hud-metrics > div {
+    padding-block: 8px;
+  }
+
+  .hud-metrics dd {
+    font-size: 14px;
+  }
+
+  .hud-footer {
+    padding-top: 8px;
+  }
+
+  .playback-control {
+    top: 48%;
+    left: 24px;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    z-index: 3;
+  }
+
+  .reel-bottom {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .reel-information h2 {
+    font-size: 30px;
+  }
+
+  .reel-information h3 {
+    font-size: 14px;
+  }
+
+  .reel-information p {
+    font-size: 11px;
+  }
+
+  .reel-actions {
+    gap: 8px;
+  }
+
+  .endorsement-count strong {
+    font-size: 18px;
+  }
+
+  .endorsement-panel {
+    width: 92px;
+  }
+
+  .ticker-label {
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+
+  .ticker-toggle {
+    min-width: 60px;
+    padding-inline: 8px;
+  }
+
+  .site-footer {
+    display: none;
+  }
+
+  .app-shell {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+/* Compact viewport */
+
+@media (max-height: 650px) {
+  .telemetry-hud {
+    padding: 8px;
+  }
+
+  .hud-frame-rate {
+    padding-block: 6px;
+  }
+
+  .hud-fps {
+    font-size: 24px;
+  }
+
+  .hud-metrics > div {
+    padding-block: 6px;
+  }
+
+  .reel-bottom {
+    padding: 10px 12px;
+  }
+
+  .reel-information h2 {
+    font-size: 26px;
+  }
+}
+
+/* Motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

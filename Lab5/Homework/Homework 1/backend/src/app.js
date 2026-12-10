@@ -16,7 +16,10 @@ app.use(helmet());
 
 app.use(
   cors({
-    origin: env.clientOrigin,
+    origin: env.clientOrigin
+      .split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean),
     methods: ["GET", "POST", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),

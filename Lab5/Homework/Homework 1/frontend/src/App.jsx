@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import ReelFeed from "./components/ReelFeed";
 
 import "./App.css";
+import "./styles/responsive.css";
 
 export default function App() {
   return (
