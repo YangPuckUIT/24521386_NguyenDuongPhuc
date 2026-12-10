@@ -66,17 +66,22 @@ Acceptance criteria:
 
 ## Task 05 - Query Evidence Telemetry Tool
 
-- [ ] Implement queryEvidenceTelemetry.
-- [ ] Configure readOnlyHint: true.
-- [ ] Return FPS stability.
-- [ ] Return verticalRecoilDeg.
-- [ ] Return syncOffsetMs.
-- [ ] Handle missing evidence records.
+- [x] Implement queryEvidenceTelemetry.
+- [x] Configure readOnlyHint: true.
+- [x] Return FPS status and deviation.
+- [x] Return verticalRecoilDeg.
+- [x] Return syncOffsetMs.
+- [x] Handle missing evidence records.
+- [x] Validate inputs before API execution.
+- [x] Return structured WebMCP results.
+- [x] Implement 7 automated tests.
 
 Acceptance criteria:
 
 - The tool returns structured telemetry data.
 - Tool execution does not mutate application state.
+- Invalid inputs are rejected before API execution.
+- All 7 tool tests pass.
 
 ## Task 06 - Compare Ban Timeline Tool
 
