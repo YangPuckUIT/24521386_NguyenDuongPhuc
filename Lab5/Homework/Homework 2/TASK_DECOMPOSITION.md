@@ -1,49 +1,209 @@
-# Homework 2 — Agentic WebMCP Evidence & Chat Copilot
+# Homework 2 - Agentic WebMCP Evidence & Chat Copilot
 
 ## Objective
 
-Build a dual-interface web application serving human users and browser AI agents using WebMCP, with strict input validation, explicit human consent, and secure tool lifecycle management.
+Build a dual-interface web application for human users and browser AI agents using WebMCP, strict input validation, human-in-the-loop consent, and secure tool lifecycle management.
 
-## Task Decomposition
+## Task 01 - Task Decomposition
 
-| ID  | Task                     | Acceptance Criteria                                                              | Status  |
-| --- | ------------------------ | -------------------------------------------------------------------------------- | ------- |
-| T01 | Task decomposition       | Document implementation plan and acceptance criteria                             | Done    |
-| T02 | Project initialization   | Initialize React project and configure dependencies                              | Pending |
-| T03 | Evidence API integration | Retrieve evidence reels and telemetry data                                       | Pending |
-| T04 | Input validation         | Strict JSON Schema and Zod validation                                            | Pending |
-| T05 | queryEvidenceTelemetry   | Read-only FPS, recoil and desync inspection                                      | Pending |
-| T06 | compareBanTimeline       | Read-only ban timeline comparison with 100 req/min limit                         | Pending |
-| T07 | draftCommunityAppeal     | Explicit user consent before staging appeal payload                              | Pending |
-| T08 | WebMCP lifecycle         | Register tools in useEffect, unregister on unmount, unsupported browser fallback | Pending |
-| T09 | Human interface          | Evidence dashboard and community appeal copilot                                  | Pending |
-| T10 | Agent security           | Input sanitization, prompt-injection boundaries and zero silent mutations        | Pending |
-| T11 | Agent discovery          | Provide llms.txt and robots.txt                                                  | Pending |
-| T12 | Verification             | Test validation, consent rejection, rate limits and lifecycle                    | Pending |
-| T13 | Documentation            | README, project-rules.md, AI_FAILURE_AUDIT.md and code contracts                 | Pending |
+- [x] Analyze Homework 2 requirements.
+- [x] Define implementation tasks.
+- [x] Define acceptance criteria.
 
-## Mandatory WebMCP Tools
+Acceptance criteria:
 
-- queryEvidenceTelemetry — readOnlyHint: true
-- compareBanTimeline — readOnlyHint: true
-- draftCommunityAppeal — readOnlyHint: false
+- All Homework 2 requirements are covered.
+- Each task can be implemented and committed independently.
 
-## Engineering Rules
+## Task 02 - Project Initialization
 
-- Every mutating agent tool requires explicit human consent.
-- Validate all tool inputs before execution.
-- Treat external chat messages as untrusted data.
-- Never commit private credentials or API secrets.
-- Guard unsupported WebMCP browsers.
-- Clean up registered tools on component unmount.
-- Commit each completed task independently.
-- Maintain WCAG 2.2 AA accessibility.
+- [ ] Initialize React and Vite.
+- [ ] Install Zod and lucide-react.
+- [ ] Create project directory structure.
+- [ ] Configure environment variables.
+- [ ] Configure .gitignore.
+- [ ] Verify production build.
 
-## Final Deliverables
+Acceptance criteria:
 
-- Working dual-interface application.
-- Three typed WebMCP tools.
-- Human-in-the-loop consent mechanism.
-- Agent discovery and crawler policies.
-- Two-column code contract specification.
-- Verification evidence and AI failure audit.
+- React application runs successfully.
+- Production build completes without errors.
+- Environment secrets are excluded from Git.
+
+## Task 03 - Evidence API Integration
+
+- [ ] Integrate Homework 1 evidence backend.
+- [ ] Retrieve evidence reels.
+- [ ] Implement telemetry retrieval.
+- [ ] Implement ban timeline data retrieval.
+- [ ] Handle loading and API errors.
+- [ ] Support AbortController cleanup.
+
+Acceptance criteria:
+
+- Evidence data is retrieved successfully.
+- API errors are handled correctly.
+- Homework 1 remains unchanged.
+
+## Task 04 - Input Validation
+
+- [ ] Define strict JSON input schemas.
+- [ ] Implement Zod validation.
+- [ ] Validate reelId.
+- [ ] Validate verifiedData.
+- [ ] Reject unexpected properties.
+- [ ] Reject invalid input before execution.
+
+Acceptance criteria:
+
+- All WebMCP tool inputs are validated.
+- Invalid payloads cannot trigger tool execution.
+
+## Task 05 - Query Evidence Telemetry Tool
+
+- [ ] Implement queryEvidenceTelemetry.
+- [ ] Configure readOnlyHint: true.
+- [ ] Return FPS stability.
+- [ ] Return verticalRecoilDeg.
+- [ ] Return syncOffsetMs.
+- [ ] Handle missing evidence records.
+
+Acceptance criteria:
+
+- The tool returns structured telemetry data.
+- Tool execution does not mutate application state.
+
+## Task 06 - Compare Ban Timeline Tool
+
+- [ ] Implement compareBanTimeline.
+- [ ] Configure readOnlyHint: true.
+- [ ] Compare ban timestamps with handcam timestamps.
+- [ ] Return structured comparison results.
+- [ ] Implement 100 requests/minute rate limiting.
+
+Acceptance criteria:
+
+- Timeline comparison returns valid results.
+- Unverified data is clearly identified.
+- Excessive requests are rejected.
+
+## Task 07 - Draft Community Appeal Tool
+
+- [ ] Implement draftCommunityAppeal.
+- [ ] Configure readOnlyHint: false.
+- [ ] Validate appeal payload using Zod.
+- [ ] Call client.requestUserInteraction().
+- [ ] Handle approved consent.
+- [ ] Handle rejected consent.
+- [ ] Stage appeal payload only after approval.
+
+Acceptance criteria:
+
+- Every mutation requires explicit human consent.
+- Rejected or unavailable consent causes no mutation.
+- Invalid payloads are rejected before execution.
+
+## Task 08 - WebMCP Registry and Lifecycle
+
+- [ ] Create webmcpRegistry.js.
+- [ ] Register all three WebMCP tools.
+- [ ] Register tools inside useEffect.
+- [ ] Unregister tools on component unmount.
+- [ ] Guard unsupported navigator.modelContext.
+- [ ] Prevent duplicate tool registrations.
+- [ ] Implement unsupported browser fallback.
+
+Acceptance criteria:
+
+- All three tools are registered in supported browsers.
+- No registered tools remain after unmount.
+- Unsupported browsers do not crash the application.
+
+## Task 09 - Human Interface
+
+- [ ] Implement evidence dashboard.
+- [ ] Implement telemetry inspection interface.
+- [ ] Implement ban timeline comparison interface.
+- [ ] Implement community appeal copilot.
+- [ ] Display staged appeal drafts.
+- [ ] Implement responsive layout.
+- [ ] Implement accessible controls.
+- [ ] Display WebMCP availability status.
+
+Acceptance criteria:
+
+- Human users can access all core features.
+- Browser agents can access registered WebMCP tools.
+- Interactive controls satisfy WCAG 2.2 AA requirements.
+
+## Task 10 - Agent Security
+
+- [ ] Implement input sanitization.
+- [ ] Treat external chat content as untrusted data.
+- [ ] Enforce prompt-injection boundaries.
+- [ ] Prevent unauthorized state mutations.
+- [ ] Prevent consent bypass.
+- [ ] Handle malicious and malformed payloads.
+
+Acceptance criteria:
+
+- Untrusted content cannot override tool policies.
+- No silent state mutations are permitted.
+- Invalid or malicious inputs are handled safely.
+
+## Task 11 - Agent Discovery and Crawler Policies
+
+- [ ] Create public/llms.txt.
+- [ ] Document available WebMCP tools.
+- [ ] Document API endpoints and schemas.
+- [ ] Document rate limits.
+- [ ] Document consent and security policies.
+- [ ] Create public/robots.txt.
+- [ ] Configure crawler permissions.
+
+Acceptance criteria:
+
+- llms.txt is accessible from the application root.
+- robots.txt defines explicit crawler permissions.
+- Agent discovery documentation matches implementation.
+
+## Task 12 - Testing and Verification
+
+- [ ] Test read-only telemetry tool.
+- [ ] Test timeline comparison tool.
+- [ ] Test invalid input rejection.
+- [ ] Test consent approval.
+- [ ] Test consent rejection.
+- [ ] Test missing consent capability.
+- [ ] Test rate limiting.
+- [ ] Test prompt-injection boundaries.
+- [ ] Test tool registration and cleanup.
+- [ ] Test unsupported browser fallback.
+- [ ] Verify production build.
+- [ ] Verify Lighthouse accessibility.
+
+Acceptance criteria:
+
+- All core functionality passes verification.
+- Rejected consent produces zero mutations.
+- WebMCP lifecycle has no leaked registrations.
+- Lighthouse accessibility score is at least 95.
+
+## Task 13 - Documentation and Final Deliverables
+
+- [ ] Create README.md.
+- [ ] Create project-rules.md.
+- [ ] Create AI_FAILURE_AUDIT.md.
+- [ ] Create two-column code contract specification.
+- [ ] Document installation and execution.
+- [ ] Document verification results.
+- [ ] Prepare demonstration evidence.
+- [ ] Verify Git commit history.
+- [ ] Verify no committed secrets.
+
+Acceptance criteria:
+
+- Documentation covers all Homework 2 requirements.
+- The application is ready for demonstration.
+- Each completed task has an independent Git commit.
+- No API secrets or private credentials are committed.
