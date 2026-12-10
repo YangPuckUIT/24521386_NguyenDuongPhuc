@@ -68,11 +68,11 @@ Acceptance criteria:
 
 ## Task 05 - Atomic Endorsements
 
-- [ ] Implement voter identity hashing.
-- [ ] Implement signature creation.
-- [ ] Implement atomic $inc counter.
-- [ ] Implement transaction-based consistency.
-- [ ] Return HTTP 409 for duplicate signatures.
+- [x] Implement voter identity hashing.
+- [x] Implement signature creation.
+- [x] Implement atomic $inc counter.
+- [x] Implement transaction-based consistency.
+- [x] Return HTTP 409 for duplicate signatures.
 
 Acceptance criteria:
 
@@ -82,11 +82,11 @@ Acceptance criteria:
 
 ## Task 06 - React State Architecture
 
-- [ ] Implement pure appReducer.
-- [ ] Create AppStateContext.
-- [ ] Create AppDispatchContext.
-- [ ] Implement derived filtering.
-- [ ] Use stable MongoDB \_id keys.
+- [x] Implement pure appReducer.
+- [x] Create AppStateContext.
+- [x] Create AppDispatchContext.
+- [x] Implement derived filtering.
+- [x] Use stable MongoDB \_id keys.
 
 Acceptance criteria:
 
