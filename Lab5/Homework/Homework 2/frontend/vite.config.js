@@ -1,11 +1,23 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// https://vite.dev/config/
-export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+const proxy = {
+  "/api": {
+    target: "http://localhost:5000",
+    changeOrigin: true,
   },
+};
+
+export default defineConfig({
   plugins: [react()],
-})
+  server: {
+    port: 5174,
+    strictPort: true,
+    proxy,
+  },
+  preview: {
+    port: 4174,
+    strictPort: true,
+    proxy,
+  },
+});

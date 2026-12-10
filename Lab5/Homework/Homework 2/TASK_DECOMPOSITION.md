@@ -32,18 +32,23 @@ Acceptance criteria:
 
 ## Task 03 - Evidence API Integration
 
-- [ ] Integrate Homework 1 evidence backend.
-- [ ] Retrieve evidence reels.
-- [ ] Implement telemetry retrieval.
-- [ ] Implement ban timeline data retrieval.
-- [ ] Handle loading and API errors.
-- [ ] Support AbortController cleanup.
+- [x] Integrate Homework 1 evidence backend.
+- [x] Retrieve evidence reels.
+- [x] Implement telemetry retrieval.
+- [x] Implement ban timeline data retrieval.
+- [x] Handle loading and API errors.
+- [x] Support AbortController cleanup.
 
 Acceptance criteria:
 
 - Evidence data is retrieved successfully.
 - API errors are handled correctly.
 - Homework 1 remains unchanged.
+
+Limitation:
+
+- Official ban logs and verified handcam timestamps are unavailable.
+- Timeline comparison reports insufficient_data instead of fabricating evidence.
 
 ## Task 04 - Input Validation
 
