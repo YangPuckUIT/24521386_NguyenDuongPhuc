@@ -141,19 +141,24 @@ Limitations:
 
 ## Task 08 - WebMCP Registry and Lifecycle
 
-- [ ] Create webmcpRegistry.js.
-- [ ] Register all three WebMCP tools.
-- [ ] Register tools inside useEffect.
-- [ ] Unregister tools on component unmount.
-- [ ] Guard unsupported navigator.modelContext.
-- [ ] Prevent duplicate tool registrations.
-- [ ] Implement unsupported browser fallback.
+- [x] Create webmcpRegistry.js.
+- [x] Register all three WebMCP tools.
+- [x] Implement React useEffect registration.
+- [x] Unregister tools on component unmount.
+- [x] Guard navigator.modelContext availability.
+- [x] Prevent duplicate registration.
+- [x] Implement unsupported-browser fallback.
+- [x] Roll back partial registration failures.
+- [x] Implement 10 automated lifecycle tests.
+- [x] Verify native WebMCP browser registration.
 
 Acceptance criteria:
 
-- All three tools are registered in supported browsers.
-- No registered tools remain after unmount.
-- Unsupported browsers do not crash the application.
+- All three tools are registered on supported browsers.
+- Tools are unregistered during cleanup.
+- Duplicate registration is prevented.
+- Unsupported browsers retain the human interface.
+- All 10 registry tests pass.
 
 ## Task 09 - Human Interface
 
