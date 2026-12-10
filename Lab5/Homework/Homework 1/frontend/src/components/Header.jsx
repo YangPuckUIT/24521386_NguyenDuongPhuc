@@ -1,14 +1,17 @@
 import { useReelState, useReelDispatch } from "../hooks/useReels";
 
+const players = [
+  { value: "all", label: "All evidence" },
+  { value: "Himass", label: "Himass" },
+  { value: "TanVuu", label: "TanVuu" },
+];
+
 export default function Header() {
-  const { playerFilter } = useReelState();
+  const { reels, playerFilter, stageFilter } = useReelState();
+
   const dispatch = useReelDispatch();
 
-  const players = [
-    { value: "all", label: "All evidence" },
-    { value: "Himass", label: "Himass" },
-    { value: "TanVuu", label: "TanVuu" },
-  ];
+  const stages = [...new Set(reels.map((reel) => reel.stage))].sort();
 
   return (
     <header className="site-header">
@@ -25,23 +28,48 @@ export default function Header() {
         <span className="edition">VOL. 01 / 2026</span>
       </div>
 
-      <nav className="player-navigation" aria-label="Filter by player">
-        {players.map((player) => (
-          <button
-            key={player.value}
-            type="button"
-            aria-pressed={playerFilter === player.value}
-            onClick={() =>
+      <div className="filter-bar">
+        <nav className="player-navigation" aria-label="Filter by player">
+          {players.map((player) => (
+            <button
+              key={player.value}
+              type="button"
+              aria-pressed={playerFilter === player.value}
+              onClick={() =>
+                dispatch({
+                  type: "SET_PLAYER_FILTER",
+                  payload: player.value,
+                })
+              }
+            >
+              {player.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="stage-filter">
+          <label htmlFor="stage-filter">Stage</label>
+
+          <select
+            id="stage-filter"
+            value={stageFilter}
+            onChange={(event) =>
               dispatch({
-                type: "SET_PLAYER_FILTER",
-                payload: player.value,
+                type: "SET_STAGE_FILTER",
+                payload: event.target.value,
               })
             }
           >
-            {player.label}
-          </button>
-        ))}
-      </nav>
+            <option value="all">All stages</option>
+
+            {stages.map((stage) => (
+              <option key={stage} value={stage}>
+                {stage}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
     </header>
   );
 }

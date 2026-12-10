@@ -5,7 +5,7 @@
     "description": "Demonstration of nominal telemetry.",
     "player": "Himass",
     "stage": "Demo Stage A",
-    "videoUrl": "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "videoUrl": "/videos/demo-01.mp4",
     "telemetry": {
       "fps": 60,
       "verticalRecoilDeg": 14.2,
@@ -19,7 +19,7 @@
     "description": "Demonstration of marginal telemetry.",
     "player": "TanVuu",
     "stage": "Demo Stage A",
-    "videoUrl": "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    "videoUrl": "/videos/demo-02.mp4",
     "telemetry": {
       "fps": 57.8,
       "verticalRecoilDeg": 12.6,
@@ -33,7 +33,7 @@
     "description": "Demonstration of desync telemetry.",
     "player": "Himass",
     "stage": "Demo Stage B",
-    "videoUrl": "https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    "videoUrl": "/videos/demo-03.mp4",
     "telemetry": {
       "fps": 53.2,
       "verticalRecoilDeg": 16.4,

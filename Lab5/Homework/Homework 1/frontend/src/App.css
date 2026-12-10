@@ -350,3 +350,122 @@
 .reel-bottom {
   bottom: 44px;
 }
+
+/* API integration and filters */
+
+.filter-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+}
+
+.filter-bar .player-navigation {
+  border-top: 0;
+}
+
+.stage-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.stage-filter label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.stage-filter select {
+  min-height: 44px;
+  padding-inline: 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 12px;
+}
+
+.stage-filter select:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Endorsement */
+
+.endorsement-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 120px;
+}
+
+.endorse-button,
+.feed-button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #0c0d0f;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.endorse-button:hover:not(:disabled),
+.feed-button:hover {
+  background: #ff7772;
+}
+
+.endorse-button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--border);
+  color: #6bc79a;
+  opacity: 1;
+}
+
+.endorsement-message {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.endorsement-message:empty {
+  display: none;
+}
+
+.feed-button {
+  margin-top: 20px;
+}
+
+.empty-feed {
+  padding: 24px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .stage-filter {
+    justify-content: space-between;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-inline: 16px;
+  }
+
+  .endorsement-panel {
+    width: 100px;
+  }
+
+  .endorse-button {
+    padding-inline: 8px;
+  }
+}

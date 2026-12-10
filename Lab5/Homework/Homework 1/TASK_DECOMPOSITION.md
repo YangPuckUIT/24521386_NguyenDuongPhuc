@@ -123,12 +123,12 @@ Acceptance criteria:
 
 ## Task 09 - Frontend and Backend Integration
 
-- [ ] Implement API service.
-- [ ] Add AbortController cleanup.
-- [ ] Add player filtering.
-- [ ] Add tournament stage filtering.
-- [ ] Connect endorsement controls.
-- [ ] Handle loading and error states.
+- [x] Implement API service.
+- [x] Add AbortController cleanup.
+- [x] Add player filtering.
+- [x] Add tournament stage filtering.
+- [x] Connect endorsement controls.
+- [x] Handle loading and error states.
 
 Acceptance criteria:
 

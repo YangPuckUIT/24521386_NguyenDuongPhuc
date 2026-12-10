@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import RecoilTelemetryHud from "./RecoilTelemetryHud";
 import TelemetryTicker from "./TelemetryTicker";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
+import { useReelActions } from "../hooks/useReelActions";
 
 export default function ReelCard({ reel, index }) {
+  const { endorse, endorsed, pending, message } = useReelActions(reel._id);
   const containerRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -19,7 +21,7 @@ export default function ReelCard({ reel, index }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.75) {
           video.play().catch(() => {
             setPlaying(false);
           });
@@ -127,9 +129,26 @@ export default function ReelCard({ reel, index }) {
             {muted ? <VolumeX size={22} /> : <Volume2 size={22} />}
           </button>
 
-          <div className="endorsement-count">
-            <strong>{reel.endorsements}</strong>
-            <span>Signatures</span>
+          <div className="endorsement-panel">
+            <div className="endorsement-count">
+              <strong>{reel.endorsements.toLocaleString()}</strong>
+
+              <span>Signatures</span>
+            </div>
+
+            <button
+              type="button"
+              className="endorse-button"
+              aria-pressed={endorsed}
+              disabled={pending || endorsed}
+              onClick={endorse}
+            >
+              {pending ? "Signing..." : endorsed ? "Signed" : "Endorse"}
+            </button>
+
+            <p className="endorsement-message" role="status">
+              {message}
+            </p>
           </div>
         </div>
       </div>
