@@ -1,50 +1,30 @@
-# AI Failure Audit
+## CORS Configuration for Production Preview
 
-## Project Information
+- Source: AI-generated backend configuration.
+- Failure: Requests from localhost:4173 were blocked
+  by the browser's CORS policy.
+- Root cause: The backend only allowed localhost:5173.
+- Resolution: Configure an explicit comma-separated
+  origin allowlist and parse it into an array.
+- Verification: Restart the backend and verify API
+  access from both development and preview origins.
 
-- Lab: Lab 5 - Homework 1
-- Student: Nguyen Duong Phuc
-- Student ID: 24521386
+## Remote Video Playback Failure
 
-## Purpose
+- Source: AI-generated demo video URLs.
+- Failure: The frontend displayed "Video unavailable".
+- Root cause: Remote video resources could not be
+  loaded. The exact network cause was not established.
+- Resolution: Replace remote URLs with local MP4 assets
+  stored in frontend/public/videos.
+- Verification: Check video playback using local assets.
 
-Document AI-generated implementation failures,
-their root causes, manual corrections, and verification results.
+## Unused Initial Assignment
 
-## Audit Log
-
-No AI-generated failures have been recorded yet.
-
-## Entry Template
-
-### Failure ID
-
-- Date:
-- AI Tool:
-- Related Task:
-- Affected File:
-- Original Prompt:
-
-#### Generated Code
-
-Describe the incorrect AI-generated implementation.
-
-#### Observed Failure
-
-Describe the actual error or unexpected behavior.
-
-#### Root Cause
-
-Explain why the implementation failed.
-
-#### Manual Correction
-
-Document the corrected implementation.
-
-#### Verification
-
-Describe the test and its actual result.
-
-#### Related Commit
-
-Record the Git commit hash.
+- Source: AI-generated reelApi.js.
+- Failure: ESLint no-useless-assignment.
+- Root cause: totalPages was initialized before being
+  overwritten inside a do-while loop.
+- Resolution: Replace `let totalPages = 1` with
+  `let totalPages`.
+- Verification: Run ESLint again.
