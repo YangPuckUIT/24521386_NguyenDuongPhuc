@@ -49,3 +49,15 @@ logic defects.
 
 MongoDB Change Stream recovery is implemented but
 has not been independently fault-tested.
+
+## 4. Incorrect Production API Endpoint
+
+- Issue: The deployed frontend attempted to access
+  localhost:5001 instead of the production backend.
+- Impact: Message history and Pusher authorization failed.
+- Resolution: Reconfigured VITE_API_URL on Vercel
+  and redeployed the frontend.
+- Verification: Production API requests worked
+  successfully after redeployment.
+- Lesson: Vite environment variables must be correctly
+  configured before building the production application.

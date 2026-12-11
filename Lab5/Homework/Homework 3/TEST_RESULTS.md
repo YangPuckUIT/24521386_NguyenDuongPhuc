@@ -48,3 +48,36 @@ accessibility threshold.
 | ---------- | ---------- | -------: | -------: | ------ |
 | #F8FAFC    | #161F30    |   15.8:1 |    4.5:1 | PASS   |
 | #161F30    | #F8FAFC    |   15.8:1 |    4.5:1 | PASS   |
+
+## Production Deployment Verification
+
+| Test                           | Result |
+| ------------------------------ | ------ |
+| Render backend deployment      | PASS   |
+| Vercel frontend deployment     | PASS   |
+| API health check               | PASS   |
+| Google OAuth                   | PASS   |
+| Pusher authorization           | PASS   |
+| Real-time messaging            | PASS   |
+| Room isolation                 | PASS   |
+| Message persistence            | PASS   |
+| Production CORS                | PASS   |
+| Unauthorized API request (401) | PASS   |
+
+## Final Lighthouse Results
+
+| Category       | Score |
+| -------------- | ----: |
+| Performance    |   100 |
+| Accessibility  |   100 |
+| Best Practices |    96 |
+| SEO            |    91 |
+
+Accessibility requirement: >= 95.
+Result: PASS.
+
+## Known Limitations
+
+- Render Free may experience cold-start delays.
+- MongoDB Change Stream recovery is implemented
+  but has not been independently fault-tested.

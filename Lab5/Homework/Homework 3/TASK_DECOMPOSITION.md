@@ -101,13 +101,17 @@ but has not been independently fault-tested.
 - [x] Achieve accessibility score >= 95.
 - [x] Document Lighthouse results.
 - [x] Complete AI_FAILURE_AUDIT.md.
-- [ ] Independently verify WCAG contrast ratios.
-- [ ] Perform final secret exposure verification.
+- [x] Independently verify WCAG contrast ratios.
+- [x] Perform final secret exposure verification.
 
 ## Task 10 - Production Deployment
 
-- [ ] Deploy backend to Render.
-- [ ] Deploy frontend to Vercel.
-- [ ] Configure production environment variables.
-- [ ] Verify deployed authentication and chat.
-- [ ] Document deployed URLs in README.md.
+- [x] Deploy Express backend to Render.
+- [x] Deploy React frontend to Vercel.
+- [x] Configure production environment variables.
+- [x] Configure production CORS.
+- [x] Configure Firebase authorized domains.
+- [x] Verify production Google authentication.
+- [x] Verify production real-time messaging.
+- [x] Verify production API security.
+- [x] Document production URLs in README.md.
