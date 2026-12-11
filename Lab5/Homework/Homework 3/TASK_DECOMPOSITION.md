@@ -13,33 +13,39 @@ Streams, Pusher and Firebase Modular Authentication.
 
 ## Task 1 - Project Initialization
 
-- [ ] Initialize React and Express projects.
-- [ ] Install required dependencies.
-- [ ] Create project structure and governance files.
-- [ ] Configure Git secret protection.
+- [x] Initialize React and Express projects.
+- [x] Install required dependencies.
+- [x] Create project structure and governance files.
+- [x] Configure Git secret protection.
 
 ## Task 2 - External Services Configuration
 
-- [ ] Reuse MongoDB Atlas cluster from Homework 1.
-- [ ] Configure a separate Homework 3 database.
-- [ ] Configure Firebase Google Authentication.
-- [ ] Configure Pusher Channels.
-- [ ] Document environment variables.
+- [x] Configure MongoDB Atlas with a separate database.
+- [x] Create Firebase project and register web application.
+- [x] Enable Google OAuth authentication.
+- [x] Configure Firebase Admin SDK.
+- [x] Create Pusher Channels application.
+- [x] Configure frontend and backend environment variables.
+- [x] Protect credentials using .gitignore.
 
 ## Task 3 - Database and Authentication
 
-- [ ] Implement Message schema with timestamps.
-- [ ] Validate roomId and message content.
-- [ ] Implement verifyFirebaseToken middleware.
-- [ ] Return HTTP 401 for unauthorized requests.
+- [x] Implement Message schema with timestamps.
+- [x] Validate roomId and message content.
+- [x] Implement verifyFirebaseToken middleware.
+- [x] Return HTTP 401 for unauthorized requests.
 
 ## Task 4 - Real-Time Backend
 
-- [ ] Implement chat history API.
-- [ ] Implement authenticated message creation API.
-- [ ] Implement scoped MongoDB Change Streams.
-- [ ] Broadcast messages through Pusher.
-- [ ] Handle Change Stream errors and recovery.
+- [x] Implement chat history API.
+- [x] Implement authenticated message creation API.
+- [x] Implement private Pusher channel authorization.
+- [x] Implement scoped MongoDB Change Streams.
+- [x] Implement Pusher message broadcasting.
+- [x] Implement Change Stream error recovery.
+
+End-to-end messaging and recovery verification
+will be performed in Task 8.
 
 ## Task 5 - Frontend Architecture
 
