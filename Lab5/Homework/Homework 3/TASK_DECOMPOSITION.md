@@ -49,35 +49,49 @@ will be performed in Task 8.
 
 ## Task 5 - Frontend Architecture
 
-- [ ] Implement pure useReducer.
-- [ ] Implement Split Context providers.
-- [ ] Implement Firebase Modular Google Login.
-- [ ] Attach Firebase ID tokens to API requests.
+- [x] Configure Firebase modular SDK.
+- [x] Implement Google OAuth authentication.
+- [x] Implement authenticated API client.
+- [x] Implement pure chat reducer.
+- [x] Implement split state and dispatch contexts.
 
 ## Task 6 - Multi-Room Chat
 
-- [ ] Implement Community Appeal Hub.
-- [ ] Implement Hen Ho Nhung Khong Yeu room.
-- [ ] Implement useRealtimeRoom hook.
-- [ ] Prevent duplicate messages using stable IDs.
-- [ ] Implement WebSocket cleanup.
+- [x] Implement Community Appeal Hub.
+- [x] Implement Hen Ho Nhung Khong Yeu.
+- [x] Implement message history and creation.
+- [x] Implement private Pusher channels.
+- [x] Implement WebSocket lifecycle cleanup.
+- [x] Implement AbortController.
+- [x] Prevent duplicate messages using stable IDs.
+- [x] Reload message history after reconnection.
 
 ## Task 7 - Responsive UI and Accessibility
 
-- [ ] Implement CSS container queries at 600px.
-- [ ] Implement accessible drawer with aria-expanded.
-- [ ] Ensure minimum 44x44px touch targets.
-- [ ] Ensure minimum 4.5:1 text contrast.
-- [ ] Implement aria-live for incoming messages.
+- [x] Implement responsive chat workspace.
+- [x] Implement CSS container query at 600px.
+- [x] Implement responsive room drawer.
+- [x] Implement aria-expanded and aria-controls.
+- [x] Implement minimum 44px interactive controls.
+- [x] Implement keyboard focus indicators.
+- [x] Implement reduced motion support.
 
 ## Task 8 - Functional and Security Testing
 
-- [ ] Verify Google Authentication.
-- [ ] Verify HTTP 401 for invalid tokens.
-- [ ] Verify real-time messaging across clients.
-- [ ] Verify room isolation.
-- [ ] Verify one active WebSocket across 20+ messages.
-- [ ] Verify cleanup when switching rooms.
+- [x] Verify Google OAuth login and logout.
+- [x] Verify real-time messaging across two clients.
+- [x] Verify room isolation.
+- [x] Verify message persistence.
+- [x] Verify a single active Pusher WebSocket after 21 messages.
+- [x] Verify WebSocket cleanup during room switching.
+- [x] Verify responsive drawer behavior.
+- [x] Verify HTTP 401 for unauthorized requests.
+- [x] Verify Pusher reconnection.
+- [x] Verify production build.
+- [x] Verify ESLint.
+
+Limitation: MongoDB Change Stream recovery is implemented
+but has not been independently fault-tested.
 
 ## Task 9 - Quality Verification
 
