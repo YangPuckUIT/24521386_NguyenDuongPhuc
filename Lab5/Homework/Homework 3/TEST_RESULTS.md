@@ -23,3 +23,28 @@
 - MongoDB Change Stream fault recovery.
 - Production deployment.
 - Production authentication and real-time messaging.
+
+## Lighthouse Quality Verification
+
+Environment: Production preview (localhost:4173)
+Device: Desktop
+
+| Category       | Score | Status   |
+| -------------- | ----: | -------- |
+| Performance    |   100 | Recorded |
+| Accessibility  |   100 | PASS     |
+| Best Practices |    96 | Recorded |
+| SEO            |    91 | Recorded |
+
+Required accessibility score: >= 95.
+Actual accessibility score: 100.
+
+The application meets the required Lighthouse
+accessibility threshold.
+
+## WCAG Contrast Verification
+
+| Foreground | Background | Contrast | Required | Status |
+| ---------- | ---------- | -------: | -------: | ------ |
+| #F8FAFC    | #161F30    |   15.8:1 |    4.5:1 | PASS   |
+| #161F30    | #F8FAFC    |   15.8:1 |    4.5:1 | PASS   |
