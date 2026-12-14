@@ -491,3 +491,29 @@ dialog form {
     font-size: 12px;
   }
 }
+
+/* Realtime connection */
+
+.realtime-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717a;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a1a1aa;
+}
+
+.realtime-status.online {
+  color: #285c46;
+}
+
+.realtime-status.online .status-dot {
+  background: #32845a;
+}

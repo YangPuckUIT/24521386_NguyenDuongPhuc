@@ -7,6 +7,8 @@ import EvidenceUploadForm from "./components/EvidenceUploadForm";
 import PostStream from "./components/PostStream";
 
 import { useAuth } from "./hooks/useAuth";
+import { useRealtimePosts } from "./hooks/useRealtimePosts";
+import { mergePostDelta } from "./lib/postDelta";
 import { initialPosts, stories } from "./lib/mockData";
 import type { Post } from "./types/post";
 
@@ -16,6 +18,7 @@ export default function App() {
   const { user, loading, logout } = useAuth();
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const objectUrls = useRef<string[]>([]);
+  const realtimeStatus = useRealtimePosts(setPosts);
 
   useEffect(() => {
     const urls = objectUrls.current;
@@ -43,7 +46,7 @@ export default function App() {
       createdAt: new Date().toISOString(),
     };
 
-    setPosts((previous) => [post, ...previous]);
+    setPosts((previous) => mergePostDelta(previous, post));
   }
 
   return (
@@ -55,7 +58,16 @@ export default function App() {
             <span>Evidence.</span>
           </a>
 
-          <span className="topbar-label">Community evidence platform</span>
+          <span
+            className={`realtime-status ${
+              realtimeStatus === "connected" ? "online" : ""
+            }`}
+            role="status"
+          >
+            <span className="status-dot" aria-hidden="true" />
+
+            {realtimeStatus === "connected" ? "Live" : "Connecting"}
+          </span>
 
           <div className="auth-actions">
             {loading ? (
