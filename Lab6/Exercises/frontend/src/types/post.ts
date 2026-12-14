@@ -5,7 +5,7 @@ export const PostSchema = z.object({
   authorUid: z.string(),
   username: z.string(),
   caption: z.string().min(1).max(1000),
-  mediaUrl: z.string().url(),
+  mediaUrl: z.union([z.string().url(), z.literal("")]),
   createdAt: z.string().datetime(),
 });
 
