@@ -5,6 +5,7 @@ import helmet from "helmet";
 import mongoose from "mongoose";
 
 import postRoutes from "./routes/posts.js";
+import authRoutes from "./routes/auth.js";
 
 export const app = express();
 
@@ -34,6 +35,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/v2/posts", postRoutes);
+app.use("/api/v2/auth", authRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
