@@ -1,0 +1,28 @@
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx.cmd",
+      "args": [
+        "-y",
+        "@playwright/mcp",
+        "--browser",
+        "chromium",
+        "--headless",
+        "--isolated"
+      ]
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx.cmd",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp",
+        "--headless",
+        "--isolated",
+        "--executablePath",
+        "C:/Users/Yang_Puck/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe"
+      ]
+    }
+  }
+}
