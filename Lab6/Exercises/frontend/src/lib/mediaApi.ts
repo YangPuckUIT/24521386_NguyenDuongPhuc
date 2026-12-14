@@ -5,6 +5,7 @@ interface SignedUpload {
   folder: string;
   public_id: string;
   overwrite: boolean;
+  allowed_formats: string;
   signature: string;
   apiKey: string;
   cloudName: string;
@@ -39,6 +40,7 @@ export async function uploadMedia(
   data.append("folder", signed.folder);
   data.append("public_id", signed.public_id);
   data.append("overwrite", String(signed.overwrite));
+  data.append("allowed_formats", signed.allowed_formats);
   data.append("signature", signed.signature);
 
   return new Promise((resolve, reject) => {

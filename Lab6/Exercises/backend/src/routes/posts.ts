@@ -5,6 +5,8 @@ import { Post } from "../models/Post.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 import { pusher } from "../config/pusher.js";
 
+import { verifyMedia } from "../config/mediaSecurity.js";
+
 const router = Router();
 
 const CreatePostSchema = z.object({
@@ -42,6 +44,15 @@ router.post("/", requireAuth, async (req, res) => {
   }
 
   const user = req.user!;
+
+  const validMedia = await verifyMedia(result.data.mediaUrl, user.uid);
+
+  if (!validMedia) {
+    res.status(400).json({
+      error: "Invalid or unauthorized media",
+    });
+    return;
+  }
 
   const post = await Post.create({
     authorUid: user.uid,

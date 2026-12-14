@@ -5,6 +5,8 @@ import { randomUUID } from "node:crypto";
 import { cloudinary } from "../config/cloudinary.js";
 import { requireAuth } from "../middleware/requireAuth.js";
 
+import { createHash } from "node:crypto";
+
 const router = Router();
 
 const MediaSchema = z.object({
@@ -28,13 +30,17 @@ router.post("/sign", requireAuth, (req, res) => {
 
   const timestamp = Math.floor(Date.now() / 1000);
   const folder = "lab6-exercises";
-  const public_id = randomUUID();
+
+  const owner = createHash("sha256").update(req.user!.uid).digest("hex");
+
+  const public_id = `${owner}-${randomUUID()}`;
 
   const params = {
     timestamp,
     folder,
     public_id,
     overwrite: false,
+    allowed_formats: "jpg,jpeg,png,webp",
   };
 
   const signature = cloudinary.utils.api_sign_request(

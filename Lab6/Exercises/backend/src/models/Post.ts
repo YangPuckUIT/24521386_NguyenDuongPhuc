@@ -34,5 +34,6 @@ const postSchema = new Schema(
 );
 
 postSchema.index({ createdAt: -1 });
+postSchema.index({ authorUid: 1, createdAt: -1 });
 
 export const Post = model("Post", postSchema);
