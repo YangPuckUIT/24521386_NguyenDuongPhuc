@@ -19,7 +19,7 @@ Status: In Progress
 - [x] Task 11 - Bounded ToolLoopAgent and human approval (Ex 2.2)
 - [x] Task 12 - Playwright MCP and Chrome DevTools MCP audit (Sprint 3)
 - [x] Task 13 - AGENTS.md and AI_FAILURE_AUDIT.md (Ex 3.1)
-- [ ] Task 14 - Vitest unit tests
+- [x] Task 14 - Vitest unit tests
 - [ ] Task 15 - Playwright E2E tests
 - [ ] Task 16 - GitHub Actions CI pipeline (Ex 3.1)
 - [ ] Task 17 - Career readiness and technical defense (Ex 3.2)
@@ -41,6 +41,7 @@ Status: In Progress
 - Human approval before file mutation
 - Passing ESLint, Vitest and Playwright
 - No committed secrets or deprecated dependencies
+
 
 
 
