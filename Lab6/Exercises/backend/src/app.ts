@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 
 import postRoutes from "./routes/posts.js";
 import authRoutes from "./routes/auth.js";
+import mediaRoutes from "./routes/media.js";
 
 export const app = express();
 
@@ -36,6 +37,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/v2/posts", postRoutes);
 app.use("/api/v2/auth", authRoutes);
+app.use("/api/v2/media", mediaRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({

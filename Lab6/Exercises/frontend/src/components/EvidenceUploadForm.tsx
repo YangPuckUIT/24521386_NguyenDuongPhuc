@@ -3,11 +3,18 @@ import type { FormEvent } from "react";
 import { ImagePlus, Send, X } from "lucide-react";
 
 interface Props {
-  onSubmit: (data: FormData) => void;
+  onSubmit: (data: FormData) => Promise<void>;
   disabled: boolean;
+  uploading: boolean;
+  progress: number;
 }
 
-export default function EvidenceUploadForm({ onSubmit, disabled }: Props) {
+export default function EvidenceUploadForm({
+  onSubmit,
+  disabled,
+  uploading,
+  progress,
+}: Props) {
   const captionId = useId();
   const mediaId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -15,7 +22,7 @@ export default function EvidenceUploadForm({ onSubmit, disabled }: Props) {
   const [fileName, setFileName] = useState("");
   const [error, setError] = useState("");
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
@@ -45,10 +52,17 @@ export default function EvidenceUploadForm({ onSubmit, disabled }: Props) {
     }
 
     data.set("caption", caption);
-    onSubmit(data);
 
-    form.reset();
-    setFileName("");
+    try {
+      await onSubmit(data);
+
+      form.reset();
+      setFileName("");
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Unable to publish evidence",
+      );
+    }
   }
 
   return (
@@ -58,7 +72,7 @@ export default function EvidenceUploadForm({ onSubmit, disabled }: Props) {
       </div>
 
       <form onSubmit={handleSubmit}>
-        <fieldset disabled={disabled}>
+        <fieldset disabled={disabled || uploading}>
           <label className="sr-only" htmlFor={captionId}>
             Evidence description
           </label>
@@ -121,6 +135,21 @@ export default function EvidenceUploadForm({ onSubmit, disabled }: Props) {
             </button>
           </div>
         </fieldset>
+
+        {uploading && (
+          <div className="upload-progress" role="status">
+            <div className="progress-label">
+              <span>
+                {progress === 100
+                  ? "Publishing evidence..."
+                  : "Uploading image..."}
+              </span>
+              <span>{progress}%</span>
+            </div>
+
+            <progress value={progress} max={100} aria-label="Upload progress" />
+          </div>
+        )}
 
         {disabled && <p className="muted">Sign in to submit evidence.</p>}
       </form>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ShieldCheck, House, Users, Info, LogOut } from "lucide-react";
 
 import AuthDialog from "./components/AuthDialog";
@@ -9,44 +9,77 @@ import PostStream from "./components/PostStream";
 import { useAuth } from "./hooks/useAuth";
 import { useRealtimePosts } from "./hooks/useRealtimePosts";
 import { mergePostDelta } from "./lib/postDelta";
-import { initialPosts, stories } from "./lib/mockData";
+import { stories } from "./lib/mockData";
+import { uploadMedia } from "./lib/mediaApi";
+import { createPost, getPosts } from "./lib/postApi";
 import type { Post } from "./types/post";
 
 import "./App.css";
 
 export default function App() {
   const { user, loading, logout } = useAuth();
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
-  const objectUrls = useRef<string[]>([]);
+
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [feedError, setFeedError] = useState("");
+
   const realtimeStatus = useRealtimePosts(setPosts);
 
   useEffect(() => {
-    const urls = objectUrls.current;
+    let active = true;
+
+    getPosts()
+      .then((data) => {
+        if (!active) return;
+
+        setPosts((previous) => {
+          const merged = new Map(data.map((post) => [post._id, post]));
+
+          previous.forEach((post) => {
+            merged.set(post._id, post);
+          });
+
+          return [...merged.values()].sort(
+            (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
+          );
+        });
+      })
+      .catch(() => {
+        if (active) setFeedError("Unable to load evidence feed.");
+      });
 
     return () => {
-      urls.forEach((url) => URL.revokeObjectURL(url));
-      urls.length = 0;
+      active = false;
     };
   }, []);
 
-  function handlePublish(data: FormData) {
-    if (!user) return;
+  async function handlePublish(data: FormData) {
+    if (!user) {
+      throw new Error("Authentication required");
+    }
 
     const media = data.get("media");
-    const mediaUrl = media instanceof File ? URL.createObjectURL(media) : "";
 
-    if (mediaUrl) objectUrls.current.push(mediaUrl);
+    if (!(media instanceof File)) {
+      throw new Error("Please select an image");
+    }
 
-    const post: Post = {
-      _id: crypto.randomUUID(),
-      authorUid: user.uid,
-      username: user.displayName || user.email || "Member",
-      caption: String(data.get("caption") ?? ""),
-      mediaUrl,
-      createdAt: new Date().toISOString(),
-    };
+    setUploading(true);
+    setProgress(0);
 
-    setPosts((previous) => mergePostDelta(previous, post));
+    try {
+      const mediaUrl = await uploadMedia(media, setProgress);
+
+      const post = await createPost(
+        String(data.get("caption") ?? ""),
+        mediaUrl,
+      );
+
+      setPosts((previous) => mergePostDelta(previous, post));
+    } finally {
+      setUploading(false);
+    }
   }
 
   return (
@@ -131,7 +164,11 @@ export default function App() {
           <EvidenceUploadForm
             onSubmit={handlePublish}
             disabled={!user || loading}
+            uploading={uploading}
+            progress={progress}
           />
+
+          {feedError && <p role="alert">{feedError}</p>}
 
           <PostStream posts={posts} />
         </main>

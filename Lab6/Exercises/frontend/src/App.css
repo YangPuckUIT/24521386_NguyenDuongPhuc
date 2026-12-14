@@ -517,3 +517,37 @@ dialog form {
 .realtime-status.online .status-dot {
   background: #32845a;
 }
+
+.upload-progress {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #52525b;
+}
+
+.upload-progress progress {
+  width: 100%;
+  height: 6px;
+  border: 0;
+  appearance: none;
+}
+
+.upload-progress progress::-webkit-progress-bar {
+  background: #e4e4e7;
+  border-radius: 3px;
+}
+
+.upload-progress progress::-webkit-progress-value {
+  background: #285c46;
+  border-radius: 3px;
+}
+
+.upload-progress progress::-moz-progress-bar {
+  background: #285c46;
+}
