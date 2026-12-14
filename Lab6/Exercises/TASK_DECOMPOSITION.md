@@ -21,8 +21,8 @@ Status: In Progress
 - [x] Task 13 - AGENTS.md and AI_FAILURE_AUDIT.md (Ex 3.1)
 - [x] Task 14 - Vitest unit tests
 - [x] Task 15 - Playwright E2E tests
-- [ ] Task 16 - GitHub Actions CI pipeline (Ex 3.1)
-- [ ] Task 17 - Career readiness and technical defense (Ex 3.2)
+- [x] Task 16 - GitHub Actions CI pipeline (Ex 3.1)
+- [x] Task 17 - Career readiness and technical defense (Ex 3.2)
 - [ ] Task 18 - Final verification and report
 
 ## Acceptance Criteria
@@ -41,6 +41,8 @@ Status: In Progress
 - Human approval before file mutation
 - Passing ESLint, Vitest and Playwright
 - No committed secrets or deprecated dependencies
+
+
 
 
 
