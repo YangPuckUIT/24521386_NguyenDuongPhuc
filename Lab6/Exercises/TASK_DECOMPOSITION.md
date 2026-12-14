@@ -11,7 +11,7 @@ Status: In Progress
 - [x] Task 03 - Firebase authentication and accessible dialog (Ex 0.1)
 - [x] Task 04 - Social evidence feed and native FormData (Ex 0.2)
 - [x] Task 05 - Pusher delta synchronization and cleanup (Sprint 1)
-- [ ] Task 06 - Express 5 and Mongoose 8 backend (Ex 1.2)
+- [x] Task 06 - Express 5 and Mongoose 8 backend (Ex 1.2)
 - [ ] Task 07 - Firebase Bearer token middleware (Ex 1.2)
 - [ ] Task 08 - Signed direct media upload and progress (Ex 1.1, Sprint 2)
 - [ ] Task 09 - Media validation and security guards (Ex 1.2)
@@ -41,6 +41,7 @@ Status: In Progress
 - Human approval before file mutation
 - Passing ESLint, Vitest and Playwright
 - No committed secrets or deprecated dependencies
+
 
 
 
