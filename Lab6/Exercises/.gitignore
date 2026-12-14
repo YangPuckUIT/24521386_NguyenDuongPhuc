@@ -1,0 +1,37 @@
+﻿@'
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+firebase-adminsdk*.json
+*.pem
+*.key
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+.cache/
+.vite/
+.temp/
+
+# Operating system
+.DS_Store
+Thumbs.db
+'@ | Set-Content -Encoding ascii .gitignore
